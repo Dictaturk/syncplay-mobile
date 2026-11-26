@@ -15,16 +15,10 @@ jobs:
       with:
         distribution: 'temurin'
         java-version: '21'
-    - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
-    - name: Download Amper
-      run: |
-        curl -fsSL -o amper https://jb.gg/amper-latest-wrapper.sh
-        chmod +x amper
     - name: Build Android App
-      run: ./amper build
+      run: ./kotlin build -m androidApp -p android
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
         name: Synkplay-APK
-        path: "**/*.apk"
+        path: "build/tasks/_androidApp_buildAndroidDebug/*.apk"
